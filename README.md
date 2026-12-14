@@ -17,6 +17,7 @@
 Each node runs one `RaftEngine` (`raftkv/consensus/engine.py`) behind a gRPC server (`raftkv/server.py`) that exposes two services from `proto/raft.proto`: `RaftConsensus` (`RequestVote`, `AppendEntries`, `InstallSnapshot`) between nodes, and `ClientService` (`Put`, `Get`, `Delete`) for clients. Raft persistent state (`currentTerm`, `votedFor`, log entries, snapshot metadata) is stored in SQLite (`journal_mode=WAL`, `synchronous=FULL`); the key-value state machine is an in-memory dict that is periodically snapshotted to `snapshot.json`. Peer membership is a static list passed at start-up.
 
 The write path below is what the code does. Reads (`Get`) do **not** go through the log — see [Consistency guarantees](#consistency-guarantees).
+claim with evidence. In raftkv, add make bench that writes benchmarks/results/*.json, and add a docker-compose.yml that starts the 5-node cluster with one command.
 
 ```mermaid
 sequenceDiagram
