@@ -1,6 +1,6 @@
 # RaftKV — Raft-Replicated Key-Value Store in Python
 
-[![CI Pipeline](https://github.com/Charanloyal/raftkv/actions/workflows/ci.yml/badge.svg)](https://github.com/Charanloyal/raftkv/actions)
+[![CI Pipeline](https://github.com/charan-reddy-dev/raftkv/actions/workflows/ci.yml/badge.svg)](https://github.com/charan-reddy-dev/raftkv/actions)
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)
 ![gRPC](https://img.shields.io/badge/gRPC-v1.84-green)
 
@@ -17,7 +17,6 @@
 Each node runs one `RaftEngine` (`raftkv/consensus/engine.py`) behind a gRPC server (`raftkv/server.py`) that exposes two services from `proto/raft.proto`: `RaftConsensus` (`RequestVote`, `AppendEntries`, `InstallSnapshot`) between nodes, and `ClientService` (`Put`, `Get`, `Delete`) for clients. Raft persistent state (`currentTerm`, `votedFor`, log entries, snapshot metadata) is stored in SQLite (`journal_mode=WAL`, `synchronous=FULL`); the key-value state machine is an in-memory dict that is periodically snapshotted to `snapshot.json`. Peer membership is a static list passed at start-up.
 
 The write path below is what the code does. Reads (`Get`) do **not** go through the log — see [Consistency guarantees](#consistency-guarantees).
-claim with evidence. In raftkv, add make bench that writes benchmarks/results/*.json, and add a docker-compose.yml that starts the 5-node cluster with one command.
 
 ```mermaid
 sequenceDiagram
@@ -128,7 +127,7 @@ raftkv/
 ### 1. Installation
 
 ```bash
-git clone https://github.com/Charanloyal/raftkv.git
+git clone https://github.com/charan-reddy-dev/raftkv.git
 cd raftkv
 python -m pip install -r requirements.txt
 python generate_proto.py   # regenerates raftkv/proto/ for your installed grpcio-tools
